@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANDRA SOMBRA NAILS | Turnos Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background-color: #f8f5f0;
+      color: #141416;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #d8b878 0%, #b38b45 50%, #e5ca8f 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #e5ca8f 0%, #c59b4d 60%, #f0d8a3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="pb-20 antialiased">
+
+  <!-- BARRA SUPERIOR DE MARCA (ESTILO CRYSTAL NAILS) -->
+  <div class="bg-[#0b0b0d] text-[#d8b878] text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-center py-2 px-3 border-b border-[#c59b4d]/30">
+    ✦ Turnos Online · Atención Personalizada · Lunes a Sábado ✦
+  </div>
+
+  <!-- ENCABEZADO PRINCIPAL NEGRO & DORADO -->
+  <header class="sticky top-0 z-30 bg-[#121215]/95 backdrop-blur-md border-b border-[#c59b4d]/40 shadow-lg">
+    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full border border-[#c59b4d] bg-[#1c1c21] flex items-center justify-center shrink-0 shadow-inner">
+          <span class="font-editorial text-2xl font-bold gold-text">S</span>
+        </div>
+        <div>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-wider text-white leading-none">
+            SANDRASOMBRA.NAILS
+          </h1>
+          <p class="text-[10px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#d8b878] mt-1">
+            NAIL STUDIO & ESTÉTICA
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="btnToggleAdmin"
+        onclick="handleAdminClick()"
+        class="px-3.5 py-2 rounded-lg font-bold text-[11px] uppercase tracking-widest border border-[#c59b4d]/60 bg-[#1c1c21] text-[#e5ca8f] hover:bg-[#c59b4d] hover:text-black active:scale-95 transition"
+      >
+        🔒 Admin
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO EDITORIAL OSCURO -->
+  <section class="bg-[#121215] text-white border-b-2 border-[#c59b4d]">
+    <div class="max-w-2xl mx-auto px-4 py-7 sm:py-9 text-center">
+      <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d8b878] mb-2">
+        Agenda Exclusiva
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-bold tracking-wide text-white mb-2.5">
+        Reservá tu próximo turno
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-300 max-w-md mx-auto leading-relaxed font-normal">
+        Deslizá hacia abajo, elegí el día y tocá el horario disponible que te quede más cómodo.
+      </p>
+
+      <!-- BOTÓN DESPLEGABLE DE CARTA DE SERVICIOS Y PRECIOS -->
+      <div class="mt-5">
+        <button
+          onclick="togglePriceList()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#c59b4d] bg-[#1b1b20] hover:bg-[#25252c] text-[#e5ca8f] text-xs font-bold uppercase tracking-widest transition"
+        >
+          <span>✨ Ver Carta de Servicios y Precios</span>
+          <span id="priceChevron">▼</span>
+        </button>
+
+        <div id="priceMenuCard" class="hidden mt-4 text-left bg-[#18181c] border border-[#c59b4d]/40 rounded-2xl p-4 sm:p-5 shadow-2xl">
+          <div class="grid sm:grid-cols-2 gap-5 text-sm">
+            <div>
+              <h3 class="font-editorial text-xl font-bold text-[#e5ca8f] border-b border-[#c59b4d]/30 pb-1 mb-2.5">
+                Manicuría & Pies
+              </h3>
+              <ul class="space-y-1.5 text-neutral-200">
+                <li class="flex justify-between"><span>Soft Gel</span><strong class="text-[#e5ca8f]">$35.000</strong></li>
+                <li class="flex justify-between"><span>Capping Gel</span><strong class="text-[#e5ca8f]">$30.000</strong></li>
+                <li class="flex justify-between"><span>Semipermanente</span><strong class="text-[#e5ca8f]">$25.000</strong></li>
+                <li class="flex justify-between"><span>Dual</span><strong class="text-[#e5ca8f]">$35.000</strong></li>
+                <li class="flex justify-between"><span>Pies</span><strong class="text-[#e5ca8f]">$35.000</strong></li>
+                <li class="flex justify-between"><span>Limado de uñas</span><strong class="text-[#e5ca8f]">$4.000</strong></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-editorial text-xl font-bold text-[#e5ca8f] border-b border-[#c59b4d]/30 pb-1 mb-2.5">
+                Depilación & Adicional
+              </h3>
+              <ul class="space-y-1.5 text-neutral-200">
+                <li class="flex justify-between"><span>Cejas</span><strong class="text-[#e5ca8f]">$13.000</strong></li>
+                <li class="flex justify-between"><span>Rostro completo</span><strong class="text-[#e5ca8f]">$20.000</strong></li>
+                <li class="flex justify-between"><span>Media pierna</span><strong class="text-[#e5ca8f]">$20.000</strong></li>
+                <li class="flex justify-between pt-2 border-t border-white/10"><span>Parafina</span><strong class="text-[#e5ca8f]">$5.000</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-2xl mx-auto px-3 sm:px-4 pt-6">
+
+    <!-- PANEL EXCLUSIVO DE SANDRA -->
+    <div id="adminBar" class="hidden mb-6 p-4 rounded-2xl bg-[#141417] text-white shadow-xl border-2 border-[#c59b4d]">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e5ca8f]">👩‍🎨 Modo Administradora · Sandra</span>
+        <button
+          onclick="logoutAdmin()"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/20"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-300">
+        Visualizás los nombres y teléfonos de tus clientas. Podés <strong>Bloquear</strong> horarios o <strong>Liberar</strong> un turno cancelado.
+      </p>
+    </div>
+
+    <!-- CONTENEDOR DE LA LISTA DE DÍAS Y HORARIOS -->
+    <div id="agendaContainer" class="space-y-6">
+      <div class="text-center py-14 text-sm font-bold uppercase tracking-widest text-neutral-500">
+        Cargando disponibilidad...
+      </div>
+    </div>
+
+    <!-- PIE DE PÁGINA CON INSTAGRAM OFICIAL -->
+    <footer class="mt-12 pt-8 border-t border-[#c59b4d]/30 text-center space-y-4">
+      <div>
+        <p class="font-editorial text-2xl font-bold text-[#141416]">@sombrasandranails</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mt-0.5">
+          Inspirate con nuestros últimos diseños
+        </p>
+      </div>
+
+      <a
+        href="https://www.instagram.com/sombrasandranails/"
+        target="_blank"
+        class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-7 py-4 rounded-xl bg-[#121215] hover:bg-black text-[#e5ca8f] border border-[#c59b4d] font-bold text-xs sm:text-sm uppercase tracking-widest shadow-lg active:scale-95 transition"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Ver Instagram Oficial
+      </a>
+    </footer>
+
+  </main>
+
+  <!-- MODAL PARA RESERVAR TURNO (CLIENTA) -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-[#fcfaf7] w-full max-w-lg rounded-2xl border-2 border-[#c59b4d] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      
+      <!-- Cabecera del Modal -->
+      <div class="bg-[#121215] text-white p-5 flex items-center justify-between border-b border-[#c59b4d]/50">
+        <div>
+          <p class="text-[10px] uppercase font-bold tracking-[0.25em] text-[#d8b878]">Solicitud de Turno</p>
+          <h3 id="modalDateTitle" class="font-editorial text-2xl font-bold text-white mt-0.5"></h3>
+          <p id="modalSlotTitle" class="text-sm font-bold text-[#e5ca8f]"></p>
+        </div>
+        <button onclick="closeBookingModal()" class="w-9 h-9 rounded-lg border border-white/20 bg-white/10 text-white font-bold text-sm flex items-center justify-center hover:bg-white/20 transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo del formulario -->
+      <div id="bookingFormStep" class="p-5 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-neutral-700 mb-1.5">
+            1. Tu Nombre y Apellido
+          </label>
+          <input
+            id="clientName"
+            type="text"
+            placeholder="Ej: Marta Gómez"
+            class="w-full p-3.5 text-base font-semibold rounded-xl bg-white border border-neutral-300 focus:border-[#b38b45] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-neutral-700 mb-1.5">
+            2. Tu Celular / WhatsApp
+          </label>
+          <input
+            id="clientPhone"
+            type="tel"
+            placeholder="Ej: 2604 123456"
+            class="w-full p-3.5 text-base font-semibold rounded-xl bg-white border border-neutral-300 focus:border-[#b38b45] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-neutral-700 mb-2">
+            3. Seleccioná el servicio (podés elegir más de uno)
+          </label>
+          <div id="servicesListContainer" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Resumen de total -->
+        <div class="p-4 rounded-xl bg-[#121215] text-white border border-[#c59b4d]/50 flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-widest text-neutral-300">Total estimado:</span>
+          <span id="totalPriceDisplay" class="text-2xl font-extrabold text-[#e5ca8f]">$0</span>
+        </div>
+
+        <p id="bookingError" class="hidden p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 font-bold text-sm text-center"></p>
+
+        <button
+          onclick="confirmBooking()"
+          class="w-full py-4 rounded-xl gold-gradient hover:opacity-95 active:scale-98 text-black font-extrabold text-sm sm:text-base uppercase tracking-widest shadow-lg transition"
+        >
+          ✓ Confirmar Reserva
+        </button>
+      </div>
+
+      <!-- Paso de Éxito al confirmar -->
+      <div id="bookingSuccessStep" class="hidden p-6 text-center space-y-4 overflow-y-auto">
+        <div class="w-14 h-14 bg-[#121215] text-[#e5ca8f] border border-[#c59b4d] rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <h4 class="font-editorial text-3xl font-bold text-[#141416]">¡Turno Agendado!</h4>
+        <div id="successSummaryBox" class="p-4 rounded-xl bg-white border border-[#c59b4d]/40 text-left text-sm space-y-1.5 font-medium text-neutral-800"></div>
+        <p class="text-xs font-bold text-neutral-600 uppercase tracking-wider">
+          Tocá el botón verde para enviarle el aviso por WhatsApp a Sandra:
+        </p>
+        <a
+          id="whatsappConfirmLink"
+          href="#"
+          target="_blank"
+          class="block w-full py-4 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-lg transition"
+        >
+          📲 Enviar confirmación por WhatsApp
+        </a>
+        <button
+          onclick="closeBookingModal()"
+          class="w-full py-3 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-bold text-xs uppercase tracking-wider transition"
+        >
+          Volver a la agenda
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL DE CLAVE PIN (1693) PARA SANDRA -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#141417] text-white w-full max-w-sm rounded-2xl border border-[#c59b4d] p-6 text-center shadow-2xl">
+      <h3 class="font-editorial text-2xl font-bold text-[#e5ca8f] mb-1">Acceso Sandra</h3>
+      <p class="text-xs font-medium text-neutral-400 mb-4">Ingresá tu clave de 4 dígitos:</p>
+
+      <div id="pinDisplay" class="h-14 mb-4 rounded-xl bg-black/60 border border-[#c59b4d]/40 flex items-center justify-center text-2xl font-bold tracking-[0.4em] text-[#e5ca8f]">
+        ----
+      </div>
+
+      <p id="pinError" class="hidden text-xs font-bold text-red-400 mb-3">Clave incorrecta</p>
+
+      <div class="grid grid-cols-3 gap-2 mb-2">
+        <button onclick="pressPin('1')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">1</button>
+        <button onclick="pressPin('2')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">2</button>
+        <button onclick="pressPin('3')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">3</button>
+        <button onclick="pressPin('4')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">4</button>
+        <button onclick="pressPin('5')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">5</button>
+        <button onclick="pressPin('6')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">6</button>
+        <button onclick="pressPin('7')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">7</button>
+        <button onclick="pressPin('8')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">8</button>
+        <button onclick="pressPin('9')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">9</button>
+        <button onclick="clearPin()" class="py-3 rounded-xl bg-red-950/60 text-red-300 font-bold text-xs border border-red-800/40 transition">Borrar</button>
+        <button onclick="pressPin('0')" class="py-3.5 rounded-xl bg-white/5 hover:bg-[#c59b4d]/20 font-bold text-lg border border-white/10 transition">0</button>
+        <button onclick="closePinModal()" class="py-3 rounded-xl bg-white/10 text-neutral-300 font-bold text-xs border border-white/10 transition">Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATABASE_URL = "https://turnos-sandra-default-rtdb.firebaseio.com";
+
+    const SANDRA_PIN = "1693";
+    const SANDRA_WHATSAPP = "5492604265346";
+
+    const WEEKDAY_SLOTS = [
+      "15:00 a 16:30",
+      "16:30 a 18:00",
+      "18:00 a 19:30",
+      "19:30 a 21:00"
+    ];
+
+    const SATURDAY_SLOTS = [
+      "09:00 a 10:30",
+      "10:30 a 12:00",
+      "12:00 a 13:00"
+    ];
+
+    const SERVICES = [
+      { id: "softgel", category: "Uñas", name: "Soft Gel", price: 35000 },
+      { id: "capping", category: "Uñas", name: "Capping Gel", price: 30000 },
+      { id: "semi", category: "Uñas", name: "Semipermanente", price: 25000 },
+      { id: "dual", category: "Uñas", name: "Dual", price: 35000 },
+      { id: "pies", category: "Uñas", name: "Pies", price: 35000 },
+      { id: "limado", category: "Uñas", name: "Limado de uñas", price: 4000 },
+      { id: "cejas", category: "Depilación Tradicional", name: "Cejas", price: 13000 },
+      { id: "rostro", category: "Depilación Tradicional", name: "Rostro completo", price: 20000 },
+      { id: "mediapierna", category: "Depilación Tradicional", name: "Media pierna", price: 20000 },
+      { id: "parafina", category: "Otros", name: "Parafina", price: 5000 }
+    ];
+
+    const DEFAULT_HOLIDAYS = [
+      "2026-11-23",
+      "2026-12-08",
+      "2026-12-25",
+      "2027-01-01"
+    ];
+
+    let bookingsData = {};
+    let closedDaysData = {};
+    let isAdmin = localStorage.getItem("sandra_admin_auth") === "true";
+    let currentPinInput = "";
+    let activeBookingSlot = null;
+    let selectedServiceIds = [];
+
+    const cleanDbUrl = DATABASE_URL.trim().replace(/\/$/, "");
+
+    function togglePriceList() {
+      const card = document.getElementById("priceMenuCard");
+      const chevron = document.getElementById("priceChevron");
+      const isHidden = card.classList.contains("hidden");
+      if (isHidden) {
+        card.classList.remove("hidden");
+        chevron.textContent = "▲";
+      } else {
+        card.classList.add("hidden");
+        chevron.textContent = "▼";
+      }
+    }
+
+    async function loadAllData() {
+      try {
+        const res = await fetch(`${cleanDbUrl}/agendaData.json`);
+        const data = (await res.json()) || {};
+        bookingsData = data.bookings || {};
+        closedDaysData = data.closedDays || {};
+        renderAgenda();
+      } catch (e) {
+        console.error("Error cargando base de datos:", e);
+      }
+    }
+
+    async function saveBookingSlot(slotKey, value) {
+      if (value === null) {
+        delete bookingsData[slotKey];
+      } else {
+        bookingsData[slotKey] = value;
+      }
+      renderAgenda();
+
+      await fetch(`${cleanDbUrl}/agendaData/bookings/${slotKey}.json`, {
+        method: value === null ? "DELETE" : "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: value === null ? null : JSON.stringify(value)
+      });
+    }
+
+    async function toggleClosedDay(dateKey) {
+      const currentlyClosed = isDayHolidayOrClosed(dateKey);
+      closedDaysData[dateKey] = !currentlyClosed;
+      renderAgenda();
+
+      await fetch(`${cleanDbUrl}/agendaData/closedDays/${dateKey}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(closedDaysData[dateKey])
+      });
+    }
+
+    function isDayHolidayOrClosed(dateKey) {
+      if (closedDaysData[dateKey] !== undefined) {
+        return closedDaysData[dateKey];
+      }
+      return DEFAULT_HOLIDAYS.includes(dateKey);
+    }
+
+    function getUpcomingDays() {
+      const days = [];
+      const dayNames = ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"];
+      const monthNames = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+
+      const today = new Date();
+      for (let i = 0; i < 18; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+        const dayOfWeek = d.getDay();
+        if (dayOfWeek === 0) continue;
+
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const dateKey = `${yyyy}-${mm}-${dd}`;
+
+        const prefix = i === 0 ? "HOY · " : i === 1 ? "MAÑANA · " : "";
+        const dateLabel = `${prefix}${dayNames[dayOfWeek]} ${d.getDate()} DE ${monthNames[d.getMonth()]}`;
+        const slots = dayOfWeek === 6 ? SATURDAY_SLOTS : WEEKDAY_SLOTS;
+
+        days.push({ dateKey, dateLabel, slots });
+      }
+      return days;
+    }
+
+    function renderAgenda() {
+      const btnAdmin = document.getElementById("btnToggleAdmin");
+      const adminBar = document.getElementById("adminBar");
+      if (isAdmin) {
+        btnAdmin.textContent = "👩‍🎨 Panel Activo";
+        btnAdmin.className = "px-3.5 py-2 rounded-lg font-bold text-[11px] uppercase tracking-widest border border-[#e5ca8f] gold-gradient text-black shadow";
+        adminBar.classList.remove("hidden");
+      } else {
+        btnAdmin.textContent = "🔒 Sandra";
+        btnAdmin.className = "px-3.5 py-2 rounded-lg font-bold text-[11px] uppercase tracking-widest border border-[#c59b4d]/60 bg-[#1c1c21] text-[#e5ca8f] hover:bg-[#c59b4d] hover:text-black transition";
+        adminBar.classList.add("hidden");
+      }
+
+      const container = document.getElementById("agendaContainer");
+      const days = getUpcomingDays();
+      let html = "";
+
+      days.forEach(day => {
+        const isClosed = isDayHolidayOrClosed(day.dateKey);
+
+        html += `
+          <section class="rounded-2xl bg-white border border-[#c59b4d]/40 shadow-md overflow-hidden">
+            <div class="bg-[#121215] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#c59b4d]/50">
+              <h3 class="text-sm sm:text-base font-extrabold tracking-[0.12em] text-[#e5ca8f]">${day.dateLabel}</h3>
+              ${isAdmin ? `
+                <button
+                  onclick="toggleClosedDay('${day.dateKey}')"
+                  class="px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border ${isClosed ? 'bg-emerald-700 border-emerald-500 text-white' : 'bg-white/10 border-white/20 text-neutral-200'}"
+                >
+                  ${isClosed ? 'Abrir día' : 'Cerrar / Feriado'}
+                </button>
+              ` : ''}
+            </div>
+        `;
+
+        if (isClosed) {
+          html += `
+            <div class="p-6 text-center bg-[#f4f0e8] text-neutral-600 font-bold text-xs uppercase tracking-widest">
+              🚫 Día Cerrado / Feriado
+            </div>
+          `;
+        } else {
+          html += `<div class="divide-y divide-neutral-200/80">`;
+
+          day.slots.forEach(slot => {
+            const slotKey = `${day.dateKey}_${slot.replace(/\s+/g, "")}`;
+            const booking = bookingsData[slotKey];
+
+            if (!booking) {
+              html += `
+                <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-[#fcfaf5] transition">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold text-[10px] tracking-widest uppercase mb-1 border border-emerald-200">
+                      ● Disponible
+                    </span>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#141416] tracking-tight">
+                      ${slot} <span class="text-sm font-semibold text-neutral-500">hs</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      onclick="openBookingModal('${day.dateKey}', '${day.dateLabel}', '${slot}')"
+                      class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#121215] hover:bg-black active:scale-95 text-[#e5ca8f] border border-[#c59b4d] font-extrabold text-xs sm:text-sm uppercase tracking-widest shadow-md text-center transition"
+                    >
+                      Reservar Turno ✦
+                    </button>
+                    ${isAdmin ? `
+                      <button
+                        onclick="blockSlotByAdmin('${slotKey}')"
+                        class="w-full sm:w-auto px-3.5 py-3.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-xs uppercase tracking-wider"
+                      >
+                        Bloquear
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            } else {
+              html += `
+                <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-neutral-100/80">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-neutral-200 text-neutral-600 font-bold text-[10px] tracking-widest uppercase mb-1">
+                      Reservado
+                    </span>
+                    <div class="text-lg font-bold text-neutral-400 line-through">
+                      ${slot} hs
+                    </div>
+                    ${isAdmin ? `
+                      <div class="mt-2 p-3 rounded-xl bg-[#fcfaf5] border border-[#c59b4d]/60 text-neutral-900">
+                        <p class="font-extrabold text-sm text-black">👤 ${booking.clientName}</p>
+                        ${booking.clientPhone ? `<p class="font-semibold text-xs text-neutral-700 mt-0.5">📞 Tel: <a href="https://wa.me/549${booking.clientPhone.replace(/\D/g,'')}" target="_blank" class="underline text-emerald-700 font-bold">${booking.clientPhone}</a></p>` : ''}
+                        <p class="font-semibold text-xs text-[#9c742c] mt-1">💅 ${booking.servicesText}</p>
+                        ${booking.total ? `<p class="font-extrabold text-xs text-black mt-0.5">💰 Total: $${booking.total.toLocaleString('es-AR')}</p>` : ''}
+                      </div>
+                    ` : `
+                      <p class="text-xs font-medium text-neutral-500 mt-0.5">Este horario ya fue tomado</p>
+                    `}
+                  </div>
+
+                  ${isAdmin ? `
+                    <button
+                      onclick="freeSlotByAdmin('${slotKey}')"
+                      class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs uppercase tracking-wider shadow transition"
+                    >
+                      Liberar turno
+                    </button>
+                  ` : `
+                    <div class="px-4 py-2.5 rounded-xl bg-neutral-200/80 text-neutral-500 font-bold text-xs uppercase tracking-widest text-center">
+                      Ocupado
+                    </div>
+                  `}
+                </div>
+              `;
+            }
+          });
+
+          html += `</div>`;
+        }
+
+        html += `</section>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openBookingModal(dateKey, dateLabel, slot) {
+      activeBookingSlot = { dateKey, dateLabel, slot };
+      selectedServiceIds = [];
+      document.getElementById("clientName").value = "";
+      document.getElementById("clientPhone").value = "";
+      document.getElementById("bookingError").classList.add("hidden");
+
+      document.getElementById("modalDateTitle").textContent = dateLabel;
+      document.getElementById("modalSlotTitle").textContent = `Horario: ${slot} hs`;
+
+      document.getElementById("bookingFormStep").classList.remove("hidden");
+      document.getElementById("bookingSuccessStep").classList.add("hidden");
+
+      renderServicesChecklist();
+      updateTotalDisplay();
+      document.getElementById("bookingModal").classList.remove("hidden");
+    }
+
+    function closeBookingModal() {
+      document.getElementById("bookingModal").classList.add("hidden");
+      activeBookingSlot = null;
+    }
+
+    function renderServicesChecklist() {
+      const categories = ["Uñas", "Depilación Tradicional", "Otros"];
+      const container = document.getElementById("servicesListContainer");
+      let html = "";
+
+      categories.forEach(cat => {
+        const items = SERVICES.filter(s => s.category === cat);
+        html += `
+          <div class="mb-3">
+            <h4 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#9c742c] mb-1.5 border-b border-[#c59b4d]/30 pb-1">
+              ${cat === "Otros" ? "Adicionales" : cat}
+            </h4>
+            <div class="space-y-2">
+        `;
+
+        items.forEach(srv => {
+          const isSelected = selectedServiceIds.includes(srv.id);
+          html += `
+            <button
+              type="button"
+              onclick="toggleServiceSelection('${srv.id}')"
+              class="w-full p-3.5 rounded-xl border flex items-center justify-between text-left transition ${
+                isSelected
+                  ? "bg-[#121215] border-[#c59b4d] text-white shadow"
+                  : "bg-white border-neutral-300 text-neutral-900 hover:bg-neutral-50"
+              }"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded border flex items-center justify-center font-bold text-xs ${
+                  isSelected ? "bg-[#c59b4d] border-[#c59b4d] text-black" : "border-neutral-400 bg-white"
+                }">
+                  ${isSelected ? "✓" : ""}
+                </div>
+                <span class="text-sm sm:text-base font-bold">${srv.name}</span>
+              </div>
+              <span class="text-sm sm:text-base font-extrabold ${isSelected ? "text-[#e5ca8f]" : "text-[#9c742c]"}">$${srv.price.toLocaleString("es-AR")}</span>
+            </button>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function toggleServiceSelection(serviceId) {
+      if (selectedServiceIds.includes(serviceId)) {
+        selectedServiceIds = selectedServiceIds.filter(id => id !== serviceId);
+      } else {
+        selectedServiceIds.push(serviceId);
+      }
+      renderServicesChecklist();
+      updateTotalDisplay();
+    }
+
+    function updateTotalDisplay() {
+      const total = selectedServiceIds.reduce((acc, id) => {
+        const srv = SERVICES.find(s => s.id === id);
+        return acc + (srv ? srv.price : 0);
+      }, 0);
+      document.getElementById("totalPriceDisplay").textContent = `$${total.toLocaleString("es-AR")}`;
+    }
+
+    async function confirmBooking() {
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const errorBox = document.getElementById("bookingError");
+
+      if (!name) {
+        errorBox.textContent = "Por favor ingresá tu nombre y apellido.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      if (!phone) {
+        errorBox.textContent = "Por favor ingresá tu número de celular.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      if (selectedServiceIds.length === 0) {
+        errorBox.textContent = "Seleccioná al menos un servicio de la lista.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      const chosenServices = SERVICES.filter(s => selectedServiceIds.includes(s.id));
+      const servicesText = chosenServices.map(s => s.name).join(" + ");
+      const total = chosenServices.reduce((acc, s) => acc + s.price, 0);
+
+      const slotKey = `${activeBookingSlot.dateKey}_${activeBookingSlot.slot.replace(/\s+/g, "")}`;
+
+      await saveBookingSlot(slotKey, {
+        clientName: name,
+        clientPhone: phone,
+        servicesText,
+        total,
+        createdAt: new Date().toISOString()
+      });
+
+      document.getElementById("bookingFormStep").classList.add("hidden");
+      document.getElementById("bookingSuccessStep").classList.remove("hidden");
+
+      document.getElementById("successSummaryBox").innerHTML = `
+        <p><strong>Clienta:</strong> ${name}</p>
+        <p><strong>Día:</strong> ${activeBookingSlot.dateLabel}</p>
+        <p><strong>Horario:</strong> ${activeBookingSlot.slot} hs</p>
+        <p><strong>Servicio:</strong> ${servicesText}</p>
+        <p><strong>Total:</strong> $${total.toLocaleString("es-AR")}</p>
+      `;
+
+      const msg = `Hola Sandra! Soy *${name}*. Reservé turno en la agenda para el *${activeBookingSlot.dateLabel}* de *${activeBookingSlot.slot} hs* para hacerme: *${servicesText}* ($${total.toLocaleString("es-AR")}).`;
+      document.getElementById("whatsappConfirmLink").href =
+        `https://wa.me/${SANDRA_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function handleAdminClick() {
+      if (isAdmin) return;
+      currentPinInput = "";
+      updatePinScreen();
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("pinModal").classList.remove("hidden");
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.add("hidden");
+    }
+
+    function pressPin(digit) {
+      if (currentPinInput.length >= 4) return;
+      currentPinInput += digit;
+      updatePinScreen();
+
+      if (currentPinInput.length === 4) {
+        if (currentPinInput === SANDRA_PIN) {
+          isAdmin = true;
+          localStorage.setItem("sandra_admin_auth", "true");
+          closePinModal();
+          renderAgenda();
+        } else {
+          document.getElementById("pinError").classList.remove("hidden");
+          setTimeout(() => {
+            currentPinInput = "";
+            updatePinScreen();
+          }, 600);
+        }
+      }
+    }
+
+    function clearPin() {
+      currentPinInput = "";
+      updatePinScreen();
+    }
+
+    function updatePinScreen() {
+      document.getElementById("pinDisplay").textContent = "•".repeat(currentPinInput.length) + "-".repeat(4 - currentPinInput.length);
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      localStorage.removeItem("sandra_admin_auth");
+      renderAgenda();
+    }
+
+    async function blockSlotByAdmin(slotKey) {
+      await saveBookingSlot(slotKey, {
+        clientName: "Bloqueado por Sandra",
+        clientPhone: "",
+        servicesText: "Horario no disponible",
+        total: 0
+      });
+    }
+
+    async function freeSlotByAdmin(slotKey) {
+      if (!confirm("¿Liberar este turno para que vuelva a estar disponible?")) return;
+      await saveBookingSlot(slotKey, null);
+    }
+
+    loadAllData();
+    setInterval(loadAllData, 15000);
+  </script>
+</body>
+</html>
